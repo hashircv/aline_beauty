@@ -20,7 +20,7 @@ export function BranchActionDialog({ action, onClose }: BranchActionDialogProps)
     onClose()
   }
 
-  const label = action === 'call' ? 'Call' : 'WhatsApp'
+  const label = action === 'call' ? 'Call' : 'Go'
   const Icon = action === 'call' ? Phone : MessageCircle
   return <div className="branch-action-backdrop" role="presentation" onMouseDown={onClose}>
     <section className="branch-action-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-location-title" onMouseDown={(event) => event.stopPropagation()}>

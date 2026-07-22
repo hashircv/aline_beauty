@@ -1,8 +1,13 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import heroImage from '../assets/spa-hero.png'
-import mobileHeroImage from '../assets/spa-hero-mobile.png'
+import { useEffect, useState } from 'react'
+import bannerOne from '../assets/goa-banner-01.jpg'
+import bannerTwo from '../assets/goa-banner-02.jpg'
+import bannerThree from '../assets/goa-banner-03.jpg'
+import bannerFour from '../assets/goa-banner-04.jpg'
+import bannerFive from '../assets/goa-banner-05.jpg'
+import bannerSix from '../assets/goa-banner-06.jpg'
 import treatmentImage from '../assets/spa-treatment.png'
 import beautyImage from '../assets/service-acne-facial.png'
 import massageImage from '../assets/service-head-massage.png'
@@ -11,11 +16,32 @@ import { sharedServices } from '../config/branches'
 
 const serviceImages = [massageImage, beautyImage, hairImage]
 const servicePaths = ['/services/massage-therapy', '/services/facials-and-beauty-care', '/services/hair-care']
+const heroBanners = [bannerOne, bannerTwo, bannerThree, bannerFour, bannerFive, bannerSix]
 
 export default function HomePage() {
+  const [activeBanner, setActiveBanner] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveBanner((current) => (current + 1) % heroBanners.length), 5500)
+    return () => window.clearInterval(timer)
+  }, [])
+
   return <>
     <section className="hero home-hero">
-      <picture className="hero-media"><source media="(max-width: 760px)" srcSet={mobileHeroImage} /><img src={heroImage} alt="Serene luxury spa interior" fetchPriority="high" /></picture>
+      <div className="hero-media" aria-hidden="true">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={activeBanner}
+            src={heroBanners[activeBanner]}
+            alt=""
+            fetchPriority="high"
+            initial={{ opacity: 0, scale: 1.025 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          />
+        </AnimatePresence>
+      </div>
       <div className="hero-shade" />
       <motion.div className="hero-content" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: 'easeOut' }}>
         <p className="eyebrow">Alines Beauty Care & Spa · Goa & Mumbai</p>
@@ -23,6 +49,9 @@ export default function HomePage() {
         <p className="hero-copy">Restorative massages, beauty rituals and expert hair care—delivered with calm attention to every detail.</p>
         <div className="hero-buttons"><Link className="button button-light" to="/book">Plan your visit <ArrowRight size={15} /></Link><Link className="text-link hero-secondary-link" to="/services">Explore services <span>→</span></Link></div>
       </motion.div>
+      <div className="hero-pagination" role="group" aria-label="Home banner slides">
+        {heroBanners.map((_, index) => <button key={index} className={activeBanner === index ? 'is-active' : ''} type="button" onClick={() => setActiveBanner(index)} aria-label={`Show banner ${index + 1}`} aria-current={activeBanner === index ? 'true' : undefined} />)}
+      </div>
       <div className="hero-scroll-cue" aria-hidden="true"><span />Scroll to explore</div>
     </section>
 
