@@ -28,7 +28,7 @@ export function BranchActionDialog({ action, onClose }: BranchActionDialogProps)
       <Icon size={22} /><p className="eyebrow">Choose your location</p><h2 id="contact-location-title">Where would you like to <em>{label.toLowerCase()}?</em></h2>
       <p>Select a branch and we’ll connect you with its team.</p>
       <div className="branch-action-options">
-        {branches.map((branch) => <button key={branch.id} onClick={() => connect(branch)}><MapPin size={17} /><span><b>{branch.shortName}</b><small>{branch.phone}</small></span><em>{label} →</em></button>)}
+        {branches.map((branch) => <button key={branch.id} onClick={() => connect(branch)}><MapPin size={17} /><span><b>{branch.name}</b><small>{branch.shortName}</small></span><em>{label} →</em></button>)}
       </div>
     </section>
   </div>

@@ -2,13 +2,13 @@ import type { Branch } from '../types/branch'
 
 export const branches: Record<Branch['id'], Branch> = {
   goa: {
-    id: 'goa', name: "Aline's Beauty Care & Spa", shortName: 'Candolim, Goa',
+    id: 'goa', name: 'Alines Beauty Care & Spa', shortName: 'Candolim, Goa',
     phone: '+917774050011', whatsapp: '917774050011', email: 'candolim@alinesme.com',
     address: 'Ground Floor, Seamist Building, Lane 1, Near ITC Fortune Hotel, Bamon Waddo, Candolim, Goa 403515',
     hours: 'Open daily · contact us for appointment times', coordinates: { latitude: 15.51114, longitude: 73.769699 },
   },
   mumbai: {
-    id: 'mumbai', name: 'Alines Beauty Care & Spa', shortName: 'Andheri East, Mumbai',
+    id: 'mumbai', name: 'Alines Beauty Care & Spa', shortName: 'Andheri East, Mumbai, Maharashtra',
     phone: '+919767060000', whatsapp: '919767060000', email: 'mumbai@alinesme.com',
     address: 'Near Kanakia Rainforest, Police Camp, Tata Hills Road, Marol Maroshi Rd, Bhavani Nagar, Marol, Andheri East, Mumbai 400059',
     hours: 'Mon–Thu: 10 AM–2 PM · Fri: 3 PM–7 AM', coordinates: { latitude: 19.122853, longitude: 72.883855 },

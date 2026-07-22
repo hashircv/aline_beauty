@@ -2,6 +2,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { categorySlug, serviceCatalogue, serviceDetailFor, serviceSlug } from '../config/branches'
 import { imageForService } from '../features/services/servicePresentation'
+import { HeroBrandLine } from '../components/common/HeroBrandLine'
 
 export default function ServiceCategoryPage() {
   const navigate = useNavigate()
@@ -12,7 +13,7 @@ export default function ServiceCategoryPage() {
   const group = serviceCatalogue[categoryIndex]
   return <>
     <section className="category-hero section">
-      <Link to="/services" className="back-link" aria-label="Back to all services"><ArrowLeft size={15} aria-hidden="true" /><span>All services</span></Link>
+      <Link to="/services" className="back-link" aria-label="Back to all services"><ArrowLeft size={15} aria-hidden="true" /><span>All services</span></Link><HeroBrandLine />
       <p className="eyebrow">{group.services.length} treatments</p>
       <h1>{group.category}</h1>
       <p>Explore the details below, then send an enquiry to arrange your personalised visit.</p>

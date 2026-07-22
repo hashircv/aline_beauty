@@ -35,7 +35,7 @@ export function SiteLayout() {
       <div className="footer-main">
         <div className="footer-intro"><Link className="brand footer-brand" to="/"><img src={logoImage} alt="" /><span>ALINES<small>BEAUTY CARE & SPA</small></span></Link><p>Thoughtful beauty, wellness and spa care in Goa and Mumbai.</p><Link to="/book" className="footer-book">Plan your visit <span>→</span></Link></div>
         <nav aria-label="Footer navigation"><p>Explore</p><Link to="/services">Services</Link><Link to="/about">Our approach</Link><Link to="/gallery">Gallery</Link><Link to="/contact">Contact</Link></nav>
-        <div className="footer-locations"><p>Our locations</p>{branches.map((item) => <a key={item.id} href={`https://www.google.com/maps?q=${item.coordinates.latitude},${item.coordinates.longitude}`} target="_blank" rel="noreferrer"><b className="footer-location-name"><MapPin size={15} aria-hidden="true" />{item.shortName}</b><small>View on map ↗</small></a>)}</div>
+        <div className="footer-locations"><p>Our locations</p>{branches.map((item) => <a key={item.id} href={`https://www.google.com/maps?q=${item.coordinates.latitude},${item.coordinates.longitude}`} target="_blank" rel="noreferrer"><span className="footer-location-copy"><b>{item.name}</b><small><MapPin size={13} aria-hidden="true" />{item.shortName}</small></span><em>View on map ↗</em></a>)}</div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Alines Beauty Care & Spa</span><span>Goa · Mumbai</span><Link to="/contact">Contact the team →</Link></div>
     </footer>

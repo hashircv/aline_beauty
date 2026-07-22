@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { categorySlug, serviceCatalogue, serviceDetailFor, serviceSlug } from '../config/branches'
 import { imageForService } from '../features/services/servicePresentation'
+import { HeroBrandLine } from '../components/common/HeroBrandLine'
 
 export default function ServiceDetailPage() {
   const { categorySlug: categoryParam, serviceSlug: serviceParam } = useParams()
@@ -20,7 +21,7 @@ export default function ServiceDetailPage() {
       <img src={imageForService(service, categoryIndex)} alt={`${service} treatment`} />
       <div className="service-detail-shade" />
       <div className="service-detail-content section">
-        <Link to={`/services/${categorySlug(group.category)}`} className="back-link" aria-label={`Back to ${group.category}`}><ArrowLeft size={15} aria-hidden="true" /><span>{group.category}</span></Link>
+        <Link to={`/services/${categorySlug(group.category)}`} className="back-link" aria-label={`Back to ${group.category}`}><ArrowLeft size={15} aria-hidden="true" /><span>{group.category}</span></Link><HeroBrandLine />
         <p className="eyebrow">{group.category}</p>
         <h1>{service}</h1>
         <p>{detail.description}</p>
