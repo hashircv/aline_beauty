@@ -1,9 +1,10 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { categorySlug, serviceCatalogue, serviceDetailFor, serviceSlug } from '../config/branches'
 import { imageForService } from '../features/services/servicePresentation'
 
 export default function ServiceCategoryPage() {
+  const navigate = useNavigate()
   const { categorySlug: slug } = useParams()
   const categoryIndex = serviceCatalogue.findIndex((group) => categorySlug(group.category) === slug)
   if (categoryIndex < 0) return <Navigate to="/services" replace />
@@ -21,7 +22,7 @@ export default function ServiceCategoryPage() {
         {group.services.map((service) => {
           const detail = serviceDetailFor(service, group.category)
           const detailUrl = `/services/${categorySlug(group.category)}/${serviceSlug(service)}`
-          return <article className="service-menu-card" key={service}>
+          return <article className="service-menu-card card-clickable" key={service} role="link" tabIndex={0} onClick={() => navigate(detailUrl)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(detailUrl) } }}>
             <Link to={detailUrl} aria-label={`View ${service} details`}><img src={imageForService(service, categoryIndex)} alt={`${service} treatment`} loading="lazy" /></Link>
             <div><span>{group.category}</span><h3>{service}</h3><p>{detail.description}</p><dl>{detail.duration && <div><dt>Duration</dt><dd>{detail.duration}</dd></div>}{detail.price && <div><dt>From</dt><dd>{detail.price}</dd></div>}<div><dt>Details</dt><dd>View treatment</dd></div></dl><Link to={detailUrl}>View details <b>→</b></Link></div>
           </article>
